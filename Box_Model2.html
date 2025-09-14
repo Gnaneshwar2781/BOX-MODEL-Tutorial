@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOX_MODEL_NOTES</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f0f8ff;
+      }
+      #heading {
+        background-color: #003366;
+        height: 80px;
+        margin-bottom: 10px;
+        place-content: center;
+        text-align: center;
+        font-weight: 600;
+        font-size: 2rem;
+        font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+        color: aliceblue;
+      }
+
+      #one {
+        height: 440px;
+        width: 50%;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        border-bottom: 2px dashed lightgrey;
+        border-right: 2px dashed lightgrey;
+      }
+      #two {
+        height: 440px;
+        width: 50%;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-bottom: 2px dashed lightgrey;
+      }
+      #par {
+        display: flex;
+      }
+
+      button {
+        font-size: 1rem;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #00796b;
+        color: white;
+        margin-left: 10px;
+        margin-right: 10px;
+        transition: background-color 0.3s ease;
+      }
+      button:hover {
+        background-color: #004d40;
+      }
+      #info {
+        background-color: #fff8dc;
+        height: auto;
+        width: 550px;
+        border-radius: 10px;
+        color: #222222;
+        padding: 20px;
+        font-size: 1.1rem;
+      }
+      #samples {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 1.2rem;
+
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+      .input-row {
+        display: flex;
+        gap: 5%;
+        margin-bottom: 15px;
+      }
+
+      .input-row input {
+        width: 60%;
+        height: 36px;
+        font-size: 1rem;
+        border-radius: 5px;
+        box-sizing: border-box;
+        padding: 6px 10px;
+      }
+
+      .input-row button {
+        width: 35%;
+        height: 36px;
+        font-size: 1rem;
+        border-radius: 5px;
+        border: none;
+        background-color: #00796b;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .input-row button:hover {
+        background-color: #004d40;
+      }
+
+      .input-row input {
+        flex: 1;
+        padding: 8px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="heading">BOX MODEL</div>
+    <div id="par">
+      <div id="one">
+        <div id="info">
+          <div class="input-row">
+            <input type="text" id="inputcontent" placeholder="Height" />
+            <input type="text" id="inputcontent2" placeholder="Width" />
+            <button onclick="content()">Content</button>
+          </div>
+          <div class="input-row">
+            <input type="text" id="inputpadding" placeholder="Padding" />
+            <button onclick="padding()">Padding</button>
+          </div>
+          <div class="input-row">
+            <input type="text" id="inputborder" placeholder="Border" />
+            <button onclick="border()">Border</button>
+          </div>
+          <div class="input-row">
+            <input
+              style="text-align: center"
+              type="text"
+              id="inputmargin"
+              placeholder="left"
+            />
+            <input
+              style="text-align: center"
+              type="text"
+              id="inputmargin1"
+              placeholder="right"
+            />
+            <input
+              style="text-align: center"
+              type="text"
+              id="inputmargin2"
+              placeholder="top"
+            />
+            <input
+              style="text-align: center"
+              style="font-size: 13px"
+              type="text"
+              id="inputmargin3"
+              placeholder="bottom"
+            />
+            <button onclick="margin()">Margin</button>
+          </div>
+        </div>
+      </div>
+      <div id="two">
+        <div id="samples"></div>
+      </div>
+    </div>
+    <div
+      style="
+        padding: 5px;
+        background-color: #fefefe;
+        font-family: Arial, sans-serif;
+        text-align: center;
+      "
+    >
+      <p>
+        The <strong>CSS Box Model</strong> is a fundamental concept in web
+        design that describes how elements are structured and how space is
+        handled around them on a webpage.
+      </p>
+      <p>
+        Every HTML element is considered as a rectangular box, and the box model
+        defines how the size of that box is calculated and how it interacts with
+        other elements.
+      </p>
+      <p>
+        It helps developers control the <strong>layout</strong>,
+        <strong>spacing</strong>, and <strong>alignment</strong> of elements on
+        the page.
+      </p>
+    </div>
+
+    <script>
+      let samples = document.getElementById("samples");
+
+      function content() {
+        let a = document.getElementById("inputcontent").value.trim();
+        let b = document.getElementById("inputcontent2").value.trim();
+
+        if (a === "" || b === "") {
+          alert("Please enter both height and width.");
+          return;
+        }
+
+        samples.style = `
+      width: ${a};
+      height: ${b};
+      background-color: brown;
+      color: white;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    `;
+      }
+
+      function padding() {
+        let c = document.getElementById("inputpadding").value.trim();
+
+        if (c === "") {
+          alert("Please enter padding value.");
+          return;
+        }
+
+        samples.style = `
+      width: 150px;
+      height: 150px;
+      background-color: brown;
+      color: white;
+      font-size: 1.2rem;
+      padding: ${c};
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    `;
+      }
+
+      function border() {
+        let d = document.getElementById("inputborder").value.trim();
+
+        if (d === "") {
+          alert("Please enter border value.");
+          return;
+        }
+
+        samples.style = `
+      width: 150px;
+      height: 150px;
+      background-color: brown;
+      color: white;
+      font-size: 1.2rem;
+      padding: 20px;
+      border: ${d};
+      border-color:black;
+      border-style:solid;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    `;
+      }
+
+      function margin() {
+        let e = document.getElementById("inputmargin").value.trim();
+        let f = document.getElementById("inputmargin1").value.trim();
+        let g = document.getElementById("inputmargin2").value.trim();
+        let h = document.getElementById("inputmargin3").value.trim();
+
+        if (e === "" && f === "" && g === "" && h === "") {
+          alert("Please enter at least one margin value.");
+          return;
+        }
+
+        samples.style = `
+      width: 150px;
+      height: 150px;
+      background-color: brown;
+      color: white;
+      font-size: 1.2rem;
+      padding: 20px;
+      margin-left: ${e};
+      margin-right:${f};
+      margin-top:${g};
+      margin-bottom:${h};
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    `;
+      }
+    </script>
+  </body>
+</html>
